@@ -1,0 +1,11 @@
+# Visual Studio
+.vs/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Dependencies (if you add npm later)
+node_modules/

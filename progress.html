@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🎯 InterviewAI</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="progress.html" class="active">Progress</a>
+        <a href="studyplan.html">Study Plan</a>
+        <a href="resume.html">Resume</a>
+        <a href="badges.html">Badges</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</nav>
+
+<div class="page">
+    <h1 class="mb-1">📊 My Progress</h1>
+    <p class="mb-4">Track how you're improving over time</p>
+
+    <!-- Overall Score -->
+    <div class="card mb-3" style="text-align:center; padding:32px;">
+        <p style="color:var(--text2); font-size:0.9rem; margin-bottom:8px;">
+            Overall Interview Readiness
+        </p>
+        <div style="font-size:3.5rem; font-weight:700; color:var(--accent);
+             font-family:var(--mono)" id="readinessScore">—</div>
+        <p id="readinessMsg" style="margin-top:8px;">Loading your progress...</p>
+    </div>
+
+    <!-- Chart -->
+    <div class="card mb-3">
+        <h3 class="mb-2">📈 Score Over Time</h3>
+        <canvas id="lineChart" height="100"></canvas>
+    </div>
+
+    <!-- Module Table -->
+    <div class="card">
+        <h3 class="mb-2">📋 Module Breakdown</h3>
+        <table class="progress-table">
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>Sessions</th>
+                    <th>Avg Score</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+            <tbody id="moduleTable">
+                <tr>
+                    <td colspan="4" class="loading">
+                        <span class="spinner"></span> Loading...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/progress.js"></script>
+</body>
+</html>

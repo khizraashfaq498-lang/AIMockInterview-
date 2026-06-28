@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badges — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">InterviewAI</div>
+    <nav>
+        <a hef="dashboard.html">Dashboard</a>
+        <a href="progress.html">Progress</a>
+        <a href="studyplan.html">Study Plan</a>
+        <a href="resume.html">Resume</a>
+        <a href="badges.html" class="active">Badges</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</nav>
+
+<div class="page">
+
+    <h1 class="mb-1"> My Badges</h1>
+<div class="card mb-4" style="display:flex; align-items:center; gap:24px; padding:24px;">
+    <div style="font-size:3rem">🔥</div>
+    <div>
+        <p style="color:var(--text2); font-size:0.85rem; margin-bottom:4px;">Current Streak</p>
+        <div style="font-size:2.5rem; font-weight:700; color:var(--yellow)" id="streakCount">0</div>
+        <p style="font-size:0.85rem; color:var(--text2)" id="streakMsg">Practice today to start your streak!</p>
+    </div>
+    <div style="margin-left:auto; text-align:right;">
+        <p style="color:var(--text2); font-size:0.85rem"></p>
+    </div>
+</div>
+    <p class="mb-4"></p>
+
+    <div id="badgesContainer">
+        <div class="loading">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <h2 class="mb-2" style="margin-top:32px"> Locked Badges</h2>
+    <div class="badges-grid" id="lockedBadges"></div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/badges.js"></script>
+</body>
+</html>

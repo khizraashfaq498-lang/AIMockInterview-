@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+    <div class="auth-box">
+        <div class="logo-big">InterviewAI</div>
+        <p class="tagline">Create your account</p>
+
+        <div id="alertBox" class="alert error"></div>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="full name">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Min 6 characters">
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat password">
+        </div>
+
+        <button class="btn btn-primary w-full" onclick="handleRegister()">
+            <span id="btnText">Create Account</span>
+            <span id="btnLoader" style="display:none">
+                <span class="spinner"></span>
+            </span>
+        </button>
+
+        <p class="text-center text-sm mt-2">
+            Already have an account? <a href="index.html">Login</a>
+        </p>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

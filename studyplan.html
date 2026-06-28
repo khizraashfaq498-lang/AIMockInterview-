@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plan — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">InterviewAI</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="progress.html">Progress</a>
+        <a href="studyplan.html" class="active">Study Plan</a>
+        <a href="resume.html">Resume</a>
+        <a href="badges.html">Badges</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</nav>
+
+
+<div class="page">
+
+    <h1 class="mb-1">📚 Study Plan Generator</h1>
+    <p class="mb-4">Get a day-wise study plan tailored to your role</p>
+
+    <div class="card mb-4">
+        <div class="form-group">
+            <label>Select Your Role / Job Title</label>
+            <select id="roleSelect">
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Marketing Manager">Marketing Manager</option>
+                <option value="Fresh Graduate">Fresh Graduate</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Topics to Cover</label>
+            <input type="text" id="topicsInput" placeholder="e.g. SQL, Docker, REST APIs">
+        </div>
+
+        <div class="form-group">
+            <label>Duration (days)</label>
+            <input type="number" id="durationInput" value="7" min="1" max="60">
+        </div>
+
+        <button class="btn btn-primary w-full" id="generateBtn" onclick="generatePlan()">
+            Generate Study Plan
+        </button>
+
+        <div id="planAlert" class="alert error mt-2"></div>
+    </div>
+
+    <div id="planResult"></div>
+
+    <h2 class="mb-2" style="margin-top:32px">🕘 History</h2>
+    <div id="planHistory">
+        <div class="loading">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/studyplan.js"></script>
+</body>
+</html>

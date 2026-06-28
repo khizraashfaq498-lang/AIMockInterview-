@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">InterviewAI</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="progress.html">Progress</a>
+        <a href="studyplan.html">Study Plan</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="badges.html">Badges</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</nav>
+
+<div class="page">
+
+    <h1 class="mb-1">📄 Resume Analyzer</h1>
+    <p class="mb-4">Match your resume against a job description and get suggestions</p>
+
+    <div class="card mb-4">
+        <div class="form-group">
+            <label>Select Your Role / Job Title</label>
+            <select id="roleSelect">
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Marketing Manager">Marketing Manager</option>
+                <option value="Fresh Graduate">Fresh Graduate</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        
+
+        <div class="form-group">
+            <label>Paste Your Resume</label>
+            <textarea id="resumeInput" rows="6" placeholder="Paste your resume text here..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Job Description</label>
+            <textarea id="jobInput" rows="6" placeholder="Paste the job description here..."></textarea>
+        </div>
+
+        <button class="btn btn-primary w-full" id="analyzeBtn" onclick="analyzeResume()">
+            Analyze Resume
+        </button>
+
+        <div id="resumeAlert" class="alert error mt-2"></div>
+    </div>
+
+    <div id="resumeResult"></div>
+
+    <h2 class="mb-2" style="margin-top:32px">🕘 History</h2>
+    <div id="resumeHistory">
+        <div class="loading">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/resume.js"></script>
+</body>
+</html>

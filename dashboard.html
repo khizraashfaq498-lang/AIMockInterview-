@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — AI Interview System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">InterviewAI</div>
+    <nav>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="progress.html">Progress</a>
+        <a href="studyplan.html">Study Plan</a>
+        <a href="resume.html">Resume</a>
+        <a href="badges.html">Badges</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</nav>
+
+<div class="page">
+
+    <div class="flex-between mb-4">
+        <div>
+            <h1>Welcome back, <span id="userName" class="text-accent">...</span> 👋</h1>
+            <p>Ready to practice today?</p>
+        </div>
+    </div>
+
+    <div class="stats-bar mb-4">
+        <div class="stat-chip">Streak: <span id="streakDays">0</span> days</div>
+        <div class="stat-chip">Avg Score: <span id="avgScore">—</span></div>
+        <div class="stat-chip">Badges: <span id="badgeCount">0</span></div>
+    </div>
+
+    <h2 class="mb-2">Practice Modules</h2>
+    <div class="modules-grid mb-4">
+    <a href="practice.html?module=MockInterview" class="module-card">
+        <div class="module-img">
+            <img src="https://img.icons8.com/fluency/96/meeting-room.png" alt="Mock Interview"/>
+        </div>
+        <h3>Mock Interview</h3>
+        <p>Real interview simulation with timer</p>
+    </a>
+    <a href="practice.html?module=HR" class="module-card">
+        <div class="module-img">
+            <img src="https://img.icons8.com/fluency/96/handshake.png" alt="HR Questions"/>
+        </div>
+        <h3>HR Questions</h3>
+        <p>Strengths, weaknesses & behavioral</p>
+    </a>
+    <a href="practice.html?module=ElevatorPitch" class="module-card">
+        <div class="module-img">
+            <img src="https://img.icons8.com/fluency/96/microphone.png" alt="Elevator Pitch"/>
+        </div>
+        <h3>Elevator Pitch</h3>
+        <p>60-second pitch practice</p>
+    </a>
+    <a href="practice.html?module=Situation" class="module-card">
+        <div class="module-img">
+            <img src="https://img.icons8.com/fluency/96/puzzle.png" alt="Situation Based"/>
+        </div>
+        <h3>Situation Based</h3>
+        <p>Workplace scenario challenges</p>
+    </a>
+    <a href="practice.html?module=Written" class="module-card">
+        <div class="module-img">
+            <img src="https://img.icons8.com/fluency/96/edit-file.png" alt="Written Task"/>
+        </div>
+        <h3>Written Task</h3>
+        <p>Email & professional writing</p>
+    </a>
+</div>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+        <div class="card">
+            <h3 class="mb-2">Score Progress</h3>
+            <canvas id="progressChart" height="120"></canvas>
+        </div>
+        <div class="card">
+            <h3 class="mb-2">Latest Badge</h3>
+            <div id="latestBadge" class="text-center" style="padding: 20px 0;">
+                <div style="font-size: 3rem;">—</div>
+                <p class="text-sm mt-2">No badges yet. Start practicing!</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
